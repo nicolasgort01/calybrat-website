@@ -756,10 +756,10 @@ const IND = [
    authored here.                                                  */
 
 const EN = {
-  page_title:"Calybrat — AI business intelligence for companies",
+  page_title:"Calybrat | AI and automation for companies",
   /* nav */
   n_demo:"Live demo", n_prod:"Product", n_cases:"Case studies", n_ind:"Industries",
-  n_about:"About", n_cta_lk:"Contact",
+  n_ia:"AI implementation", n_ia_s:"AI assistant", n_about:"About", n_cta_lk:"Contact",
   ab_lbl:"About us", ab_h2:"Built by people who have lived the problem",
   ab_sub:"We don't sell generic software adapted to Colombia — we built Calybrat from here, for the real Colombian business: payroll with severance, DIAN, 30/60/90 receivables. This is what the companies already using it every day have to say.",
   tab_studio:"Live demo", tab_problema:"The problem", tab_producto:"How it works",
@@ -768,19 +768,19 @@ const EN = {
   dt_cta:"Open the interactive demo →", pt_from:"Upfront cost", pt_cta:"See how we charge →",
   n_pri:"Pricing", n_mod:"Modules", n_cta:"Free assessment",
   /* hero */
-  h_eye:"Business intelligence + AI agent · Colombia and LATAM",
-  h_title:"Your whole company<br>on one screen.<br><em>And an analyst that never sleeps.</em>",
-  h_sub:"We connect the data scattered across spreadsheets, your accounting software and WhatsApp — and turn it into a real-time dashboard. On top we add an AI agent trained on your operation: ask it a question in plain language and get an answer in seconds, backed by your actual numbers.",
-  h_cta1:"Try the demo for your industry", h_cta2:"Book an assessment",
-  h_meta:"Free assessment · Working dashboard in <b>48 hours</b> · No long contracts",
+  h_eye:"Already implemented in manufacturing, distribution and restaurants",
+  h_title:"Your WhatsApp,<br>answered by AI.<br><em>Your numbers, in&nbsp;real time.</em>",
+  h_sub:"We set up an AI assistant on your company's WhatsApp. It answers with your prices, takes orders and hands your team whatever needs a person. We also connect Siigo, Alegra or your spreadsheets to dashboards that update on their own.",
+  h_cta1:"See the dashboard demo", h_cta2:"Book an assessment",
+  h_meta:"Free assessment · We build it at <b>no upfront cost</b> · You only pay if it works for you",
   tg1:"We optimize", tg2:"We automate", tg3:"We grow your business",
-  cf_sync:"Synced with Siigo", cf_ai:"AI agent answering",
+  cf_sync:"Synced with Siigo", cf_ai:"Assistant answering on WhatsApp",
   k_sales:"Monthly sales", k_ar:"Overdue AR", k_ar_d:"3 clients", k_ar_d2:"3 clients · 30+ days",
   k_marg:"Gross margin", k_pay:"Monthly payroll", k_pay_d:"34 people",
   k_chart:"Sales per week", k_chart_v:"Last 7 weeks",
   k_alert:"Catalyst A12 at critical stock — <b>17% available</b>, six days of production left",
   k_today:"Sales today", k_today_d:"↑ 8% vs yesterday · as of 4:02 p.m.",
-  t_lbl:"Dashboards we have built · manufacturing, consumer goods, hospitality, healthcare and more",
+  t_lbl:"What we have built · AI assistants, real-time dashboards and custom platforms",
   /* studio */
   st_lbl:"Interactive demo",
   st_h2:"See what <span class=\"gold\">your</span> company would look like",
@@ -803,6 +803,28 @@ const EN = {
   ab_a1:"March, with <span class=\"num\">$487M</span> and a 24.1% margin. The driver was Almacenes La 14: <span class=\"pos\">+$62M</span> over February, almost all in the oils line. Worth noting: it was also the lowest-return month of the year (1.2%).",
   ab_q2:"And what should worry me this week?",
   ab_a2:"Two things. <b>1)</b> La Villa del Norte is <span class=\"neg\">62 days</span> late on $3.1M and is still buying on credit. <b>2)</b> Catalyst A12 is at 17% — at current consumption it runs out in <span class=\"neg\">6 days</span> and the supplier takes 9.",
+  /* AI implementation */
+  ia_lbl:"AI implementation",
+  ia_h2:"An assistant on your WhatsApp that answers with <span class=\"gold\">your prices</span>.",
+  ia_sub:"Many customers buy from whoever answers first. The assistant handles your WhatsApp at any hour with your company's own information: your catalogue, your rates or your services.",
+  ia_rule:"Prices come from your own list, not from the AI. If the answer is not in your data, the assistant passes the question to an advisor.",
+  ia_furl:"WhatsApp · Your company's assistant",
+  ia_q1:"Good afternoon. What is the price of item 2040, and how much is shipping to Medellín?",
+  ia_a1:"Sure. Item 2040 is $185,000 and shipping to Medellín is $22,000. Total: <b>$207,000</b>. Here is your <b>payment link for the exact amount</b>.",
+  ia_q2:"I also need 40 custom pieces in a different gauge.",
+  ia_a2:"Got it. First a few questions for the spec sheet. Then an advisor reviews the price.",
+  ia_hand:"Spec sheet sent to the advisor. <b>Your team sets the price.</b>",
+  ia1_t:"Prices and catalogue", ia1_d:"Answers with your current price list. Change a price in your admin panel and the assistant uses the new one right away.",
+  ia2_t:"Orders and quotes", ia2_d:"Takes the order, calculates freight and generates a payment link for the exact amount. For custom orders, it fills in the spec sheet.",
+  ia3_t:"Bookings and appointments", ia3_d:"If you work with bookings or appointments, it can take the customer's details and leave them ready for your team to confirm.",
+  ia4_t:"Follow-up", ia4_d:"It can write again to anyone who asked for a quote and went quiet.",
+  ia5_t:"Handoff to an advisor", ia5_d:"Anything that needs a person goes to your team with the full conversation.",
+  ia_pr_t:"Already implemented", ia_pr_d:"For a manufacturer in Bogotá: it gives catalogue prices, calculates freight and generates a payment link for the exact amount. For custom orders, it fills in the spec sheet and alerts the sales advisor.", ia_pr_tag:"Manufacturing · Bogotá",
+  iw_lbl:"How we start",
+  iw1_t:"Free assessment", iw1_d:"A 20-minute call. We look at your operation and tell you what is worth automating first.",
+  iw2_t:"We build it at no cost", iw2_d:"We set it up with your catalogue, your prices and your data. You do not pay to have it built.",
+  iw3_t:"You see it working", iw3_d:"You test it with your real information before you decide.",
+  iw4_t:"You only pay if it works for you", iw4_d:"The monthly fee starts once you see it working and approve it. The amount depends on scope and is fixed in the quote.",
   /* how it works */
   f_lbl:"How it works", f_h2:"Four layers between chaos and a decision",
   f_sub:"We do not sell you a licence and leave. We build the whole setup, adapted to how your company actually works — and we run it with you.",
@@ -829,35 +851,30 @@ const EN = {
   mt_multi:"Multi-warehouse", mt_rot:"Turnover", mt_cost:"Real cost", mt_prest:"Benefits", mt_area:"By area",
   mt_otif:"OTIF", mt_route:"By route", mt_cash:"Cash flow", mt_nl:"Natural language", mt_prop:"Proactive",
   /* cases */
-  c_lbl:"What we have built", c_h2:"Real dashboards, for real operations",
+  c_lbl:"What we have built", c_h2:"Real systems for real operations",
   c_sub:"Every implementation starts by understanding how the business actually works inside. These are some of the systems we have designed and put into production.",
-  c1_s:"Consumer goods · D2C + retail",
-  c1_d:"A food brand selling through its own e-commerce, Éxito, Carulla, Rappi, health stores and exports to Costa Rica and the US. Every channel had its own version of the truth.",
-  c1_o:"A single view of <b>sell-in vs sell-out</b> across 7 channels and 3 countries, with per-channel pricing and true profitability by SKU.",
-  c2_s:"Packaging · Business group",
-  c2_d:"30 years of operation, over 2,000 items, 6 branches and three companies in the same group that had never been seen consolidated on one board.",
-  c2_o:"Unified <b>multi-warehouse</b> inventory and receivables, plus a consolidated real-time view of all three group companies.",
-  c3_n:"El Poblado Hotels", c3_s:"Hospitality · Medellín",
-  c3_d:"A hotel operation where the rate decision was made using yesterday's occupancy and a spreadsheet updated by hand.",
-  c3_o:"Occupancy, <b>ADR and RevPAR</b> by day and by channel, with OTA commission cost visible before setting the rate.",
-  c4_s:"FRP manufacturing · Fiberglass",
+  c4_n:"Fiberglass manufacturer", c4_s:"Manufacturing · Real-time dashboards",
   c4_d:"Project-based manufacturing: every order is different, with its own materials, labor and margin. Real cost was only known at closing.",
   c4_o:"Cost per work order <b>during</b> production — not a month later — with raw material alerts and a tax calendar.",
-  c5_s:"Food distribution",
+  c5_n:"Food distributor", c5_s:"Distribution · Real-time dashboards",
   c5_d:"A distributor with its own fleet, daily routes and hundreds of store-to-store clients. Route profitability was a hunch, not a number.",
   c5_o:"Profitability <b>by route and by rep</b>, with returns and receivables cross-referenced against the margin of every delivery.",
-  c6_s:"Restaurant · Netherlands",
+  c6_n:"Restaurant in the Netherlands", c6_s:"Restaurants · Real-time dashboards",
   c6_d:"Our first dashboard outside LATAM, entirely in Dutch. Same logic, different language and different service metrics.",
   c6_o:"Margin <b>per dish and per shift</b>, with input costs, online reputation and reservations in a single view.",
-  cm_sellout:"Sell-out by channel", cm_exp:"Expansion", cm_group:"Group consolidation", cm_auth:"Login access",
-  cm_chan:"OTA channels", cm_qual:"Quality", cm_exp2:"Exports", cm_fleet:"Fleet & routes", cm_ret:"Returns", cm_menu:"Menu engineering",
+  c7_n:"Manufacturer in Bogotá", c7_s:"Manufacturing · AI assistant on WhatsApp",
+  c7_d:"It gives catalogue prices, calculates freight and generates a payment link for the exact amount. For custom orders, it fills in the spec sheet and alerts the sales advisor. The team changes prices from a panel.",
+  c8_n:"Property management", c8_s:"Real estate · Custom platform",
+  c8_d:"One portal for owners, another for the partner and another for the team, all on the same information.",
+  cm_pay:"Payment link", cm_spec:"Spec sheet", cm_price:"Price panel", cm_own:"Owners", cm_partner:"Partner", cm_team:"Team",
+  cm_qual:"Quality", cm_exp2:"Exports", cm_fleet:"Fleet & routes", cm_ret:"Returns", cm_menu:"Menu engineering",
   /* industries */
   i_lbl:"Industries", i_h2:"Every sector has its own logic",
   i_sub:"A hotel does not measure what a factory measures. That is why we do not sell templates: we adapt the modules and the agent to the indicators that actually move your industry. Tap any one to see it in the demo.",
   /* metrics */
   me1_s:"From assessment to dashboard", me1_d:"running on real data",
   me2_s:"Modules available", me2_d:"plus whatever we build for you",
-  me3_s:"Industries implemented", me3_d:"from manufacturing to hospitality",
+  me3_s:"Industries with their own demo", me3_d:"from manufacturing to hospitality",
   me4_s:"The agent never rests", me4_d:"answers at any hour",
   /* testimonials */
   te_lbl:"Testimonials", te_h2:"What changes when the data arrives on time",
@@ -889,7 +906,7 @@ const EN = {
   pr2_f3:"We check with you what can connect to the tools you already use",
   pr2_f4:"You decide with results in hand", pr2_cta:"Get started",
   pr3_n:"3. Monthly fee", pr3_amt:"Based on scope",
-  pr3_d:"You only start paying once you approve it going live. The amount depends on what gets automated.",
+  pr3_d:"You only start paying once you see it working and approve it. The amount depends on what gets automated.",
   pr3_f1:"A fixed amount, in writing in the quote", pr3_f2:"No per-user charges",
   pr3_f3:"If you decide not to continue, you pay nothing", pr3_cta:"Request a quote",
   /* cta */
@@ -898,16 +915,16 @@ const EN = {
   cta_b1:"Book a free assessment", cta_n:"We reply within 4 business hours · Free · No commitment",
   /* contact */
   co_lbl:"Contact", co_h2:"Tell us how your company works",
-  co_sub:"A one-hour call is enough for us to tell you what can be automated, what you should be measuring and what your dashboard would look like. Free and with no commitment.",
+  co_sub:"In a 20-minute call we tell you what is worth automating first: an AI assistant on WhatsApp, dashboards with your numbers, or both. Free and with no commitment.",
   ch_mail:"Email",
   f_name:"Name", f_co:"Company", f_email:"Email", f_wa:"WhatsApp",
-  f_sec:"What sector are you in?", f_msg:"What would you like to see, or decide better?",
+  f_sec:"What sector are you in?", f_msg:"What would you like to automate, or see better?",
   f_ph_name:"Your name", f_ph_co:"Your company name",
-  f_ph_msg:"E.g. I want to know every day how much we sold by channel and which clients are overdue, without asking anyone for the report.",
+  f_ph_msg:"E.g. I want WhatsApp to quote prices and take orders after hours, or to see every day how much we sold by channel.",
   f_send:"Send message", f_note:"We reply within 4 business hours",
   f_ok:"✓ Message sent! We will contact you very soon.",
   /* footer */
-  ft_tag:"AI business intelligence for companies that want to stop deciding blind.",
+  ft_tag:"AI and automation for companies. AI assistants on WhatsApp and real-time dashboards.",
   ft_prod:"Product", ft_comp:"Company", ft_cont:"Contact",
   ft_how:"How it works", ft_test:"Testimonials", ft_diag:"Free assessment"
 };
@@ -926,7 +943,8 @@ function applyLang(l){
   lang = l;
   const D = l === 'es' ? ES : EN;
   document.documentElement.lang = l;
-  if (D.page_title) document.title = D.page_title;
+  const tEl = document.querySelector('title');
+  document.title = l === 'en' ? ((tEl && tEl.dataset.en) || EN.page_title) : ES.page_title;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const v = D[el.dataset.i18n]; if (v !== undefined) el.textContent = v;
   });
@@ -1058,8 +1076,8 @@ function buildIndCards(){
 function buildMarquee(){
   const box = Q('#marq'); if(!box) return;
   const items = lang === 'es'
-    ? ['FibraTECH · Manufactura PRFV','Nutriva · Distribución de alimentos','De Gouden Lepel · Restaurante (NL)']
-    : ['FibraTECH · FRP manufacturing','Nutriva · Food distribution','De Gouden Lepel · Restaurant (NL)'];
+    ? ['Fabricante en Bogotá · Asistente de IA en WhatsApp','Fabricante de fibra de vidrio · Tableros en tiempo real','Distribución de alimentos · Tableros en tiempo real','Restaurante en Países Bajos · Tableros en tiempo real','Administración de inmuebles · Plataforma para propietarios y equipo']
+    : ['Manufacturer in Bogotá · AI assistant on WhatsApp','Fiberglass manufacturer · Real-time dashboards','Food distribution · Real-time dashboards','Restaurant in the Netherlands · Real-time dashboards','Property management · Platform for owners and team'];
   const row = items.map(t=>`<span class="tm"><i></i>${t}</span>`).join('');
   box.innerHTML = row + row;
 }

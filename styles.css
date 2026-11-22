@@ -113,6 +113,7 @@ main,nav,footer{position:relative;z-index:1}
 .mob{display:none;position:absolute;top:70px;left:0;right:0;background:rgba(8,15,25,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:22px 26px 26px;flex-direction:column;gap:18px}
 .mob.open{display:flex}
 .mob a{font-size:16px;font-weight:500;color:var(--t2)}
+.mob a.btn-p{color:#12160f}
 
 /* ═══ HERO ═════════════════════════════════════════════════════════ */
 .hero{padding:150px 0 92px;position:relative}
@@ -395,7 +396,7 @@ main,nav,footer{position:relative;z-index:1}
 
 /* ═══ TRUST STRIP ══════════════════════════════════════════════════ */
 .trust{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
-.trust-l{text-align:center;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--m);margin-bottom:22px;font-family:var(--fd)}
+.trust-l{text-align:center;padding:0 18px;font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--m);margin-bottom:22px;font-family:var(--fd)}
 .marq{display:flex;gap:52px;width:max-content;animation:marq 42s linear infinite}
 .trust:hover .marq{animation-play-state:paused}
 @keyframes marq{to{transform:translateX(-50%)}}
@@ -425,6 +426,7 @@ main,nav,footer{position:relative;z-index:1}
 
 /* ═══ RESPONSIVE ═══════════════════════════════════════════════════ */
 @media(max-width:1080px){
+  .nav-links{gap:22px}
   .app{grid-template-columns:186px 1fr 300px}
   .ft-in{grid-template-columns:1.3fr 1fr 1fr}
   .flow{grid-template-columns:repeat(2,1fr)}
@@ -456,7 +458,7 @@ main,nav,footer{position:relative;z-index:1}
   .flow{grid-template-columns:1fr}
   .fl::after{display:none}
   .ft-in{grid-template-columns:1fr;gap:30px}
-  .frow{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr;gap:0}
   .cta-box{padding:44px 22px}
   .form{padding:22px}
   .hero-btns .btn,.cta-b .btn{width:100%}
