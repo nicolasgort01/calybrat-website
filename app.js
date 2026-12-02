@@ -1234,7 +1234,7 @@ const EN = {
   ai_df_c1r1:"You or your team, with the platform's tools", ai_df_c1r2:"Depends on how you configure it",
   ai_df_c1r3:"Nothing during the trial. Then, the plan", ai_df_c1r4:"Many charge per user, per conversation or by credits",
   ai_df_c1r5:"You handle it in the configuration",
-  ai_df_c2r1:"The agency", ai_df_c2r2:"Depends on how they build it", ai_df_c2r3:"The implementation",
+  ai_df_c2r1:"The agency", ai_df_c2r2:"Depends on how they build it", ai_df_c2r3:"Part or all of the implementation",
   ai_df_c2r4:"Depends on the plan", ai_df_c2r5:"Depends on how they build it",
   ai_df_c3r1:"We do, with your information", ai_df_c3r2:"The system calculates it with your list and your rules. The AI never sets amounts",
   ai_df_c3r3:"Nothing. You pay a monthly fee from the moment you approve it", ai_df_c3r4:"We don't charge per user",
