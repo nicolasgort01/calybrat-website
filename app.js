@@ -1157,7 +1157,7 @@ const EN = {
   co_sub:"In a 20-minute call we tell you what is worth automating first: an AI assistant on WhatsApp, dashboards with your numbers, or both. You don't pay to have it built. You pay a monthly fee from the moment you approve it.",
   ch_mail:"Email",
   /* agenda module */
-  ag_intro:"Book a 20-minute call. Answer 4 questions and pick a time.",
+  ag_intro:"Book a 20-minute call. Answer 4 questions and, if it fits your company, pick a time.",
   ag_de:"of", ag_back:"Back", ag_last:"Last step",
   ag_q1:"What does your company do?",
   ag_q1a:"We manufacture", ag_q1b:"We distribute or sell wholesale", ag_q1c:"We process food or beverages", ag_q1d:"Other",
@@ -1168,19 +1168,19 @@ const EN = {
   ag_q4:"How do you give prices today?",
   ag_q4a:"Excel price list", ag_q4b:"Siigo, Alegra or other software", ag_q4c:"An ERP",
   ag_q4d:"We quote custom work with rules", ag_q4e:"We don't have a price list yet",
-  ag_f_t:"Who should we call?",
+  ag_f_t:"Who should we call?", ag_f_t_no:"Your contact details",
   ag_nombre:"Name", ag_empresa:"Company", ag_wa:"WhatsApp", ag_correo:"Work email",
   ag_cargo:"Role", ag_opc:"(optional)", ag_ph_mail:"name@company.com",
   ag_auth:"I accept the <a href=\"/politica-de-datos/\" target=\"_blank\" rel=\"noopener\">Data Processing Policy</a> and authorize Calybrat to contact me by WhatsApp, email or phone about this request.",
   ag_ferr:"Please check the highlighted fields to continue.",
-  ag_send:"See available times",
+  ag_send:"See available times", ag_send_no:"Send",
   ag_senderr:"We couldn't send your details. Write to us on WhatsApp and we'll help you there.",
   ag_wa_btn:"Write to us on WhatsApp", ag_calhint:"You can also pick a time below.",
   ag_cal_t:"Pick a time for the 20-minute call",
   ag_booked:"Done. Your call is booked. We'll message you on WhatsApp to confirm.",
   ag_nq_t:"Thanks for telling us",
   ag_nq_size:"Given the size of your operation, this is not the best fit for you today. What WhatsApp Business already includes can get a lot in order in one afternoon: turn on the welcome and away messages, load your catalogue with prices and create quick replies for the questions you get most. If your company grows, we're here.",
-  ag_nq_list:"To build the assistant we need your price list, even if it's in Excel. When you have it, write to us and in 20 minutes we'll show you how it would look.",
+  ag_nq_list:"To build the assistant we need your price list, even if it's in Excel. When you have it, write to us and in a 20-minute call we'll show you an example and tell you how it would look with your list.",
   ag_alt:"Prefer to write to us?", ag_alt_wa:"WhatsApp",
   ag_fb:"To book the 20-minute call, write to us on WhatsApp or pick a time on Calendly.",
   /* footer */
@@ -1256,7 +1256,7 @@ const EN = {
   ai_q8:"Where is the data stored?", ai_a8:"On Amazon Web Services servers in the United States.",
   ai_q9:"What happens if I don't approve it?", ai_a9:"You pay nothing. If you approve it, the monthly fee set in writing starts.",
   ai_ag_lbl:"Book", ai_ag_h2:"Book a 20-minute call",
-  ai_ag_sub:"Answer 4 quick questions and pick a time. We look at how you handle customers today, show you an assistant running with sample data and tell you what we would build first.",
+  ai_ag_sub:"Answer 4 quick questions. If it fits your company, pick a time. We look at how you handle customers today, show you an assistant running with sample data and tell you what we would build first.",
   ai_ag_sub2:"If it's not for you, we'll say so.",
   ai_ci_h:"Questions before you book?<br><span class=\"gold\">Let's talk on WhatsApp.</span>",
   ai_ci_s:"Office hours: Monday to Friday, 7:30 a.m. to 7:00 p.m., Colombia time.",
@@ -1609,11 +1609,11 @@ function agTemplate(p, intro){
   return `
   <div class="form ag-box">
     <p class="sr-only" aria-live="polite" data-ag-live></p>
-    ${intro ? '<p class="ag-intro" data-i18n="ag_intro">Agenda una llamada de 20 minutos. Responde 4 preguntas y elige un horario.</p>' : ''}
+    ${intro ? '<p class="ag-intro" data-i18n="ag_intro">Agenda una llamada de 20 minutos. Responde 4 preguntas y, si encaja con tu empresa, eliges un horario.</p>' : ''}
     ${steps}
     <form class="ag-step ag-form" data-ag-step="5" hidden novalidate>
       <div class="ag-prog"><span class="ag-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ag-n" data-i18n="ag_last">Último paso</span></div>
-      <h3 class="ag-q" id="${p}-f" tabindex="-1" data-i18n="ag_f_t">¿A quién llamamos?</h3>
+      <h3 class="ag-q" id="${p}-f" tabindex="-1"><span data-ag-mode="si" data-i18n="ag_f_t">¿A quién llamamos?</span><span data-ag-mode="no" hidden data-i18n="ag_f_t_no">Tus datos de contacto</span></h3>
       <div class="frow">
         <div class="fg"><label for="${p}-nombre" data-i18n="ag_nombre">Nombre</label><input id="${p}-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required></div>
         <div class="fg"><label for="${p}-empresa" data-i18n="ag_empresa">Empresa</label><input id="${p}-empresa" name="empresa" type="text" autocomplete="organization" maxlength="100" required></div>
@@ -1627,7 +1627,7 @@ function agTemplate(p, intro){
       <div class="ag-hp" aria-hidden="true"><label for="${p}-hp">_honey</label><input id="${p}-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
       <div class="ag-check"><input type="checkbox" id="${p}-ok" name="autorizacion" value="si" required><label for="${p}-ok" data-i18n-html="ag_auth">Acepto la <a href="/politica-de-datos/" target="_blank" rel="noopener">Política de tratamiento de datos</a> y autorizo a Calybrat a contactarme por WhatsApp, correo o teléfono sobre esta solicitud.</label></div>
       <p class="ag-err" data-ag-ferr role="alert" hidden data-i18n="ag_ferr">Revisa los campos marcados para continuar.</p>
-      <button type="submit" class="btn btn-p btn-full btn-lg" data-ag-send><span data-i18n="ag_send">Ver horarios disponibles</span></button>
+      <button type="submit" class="btn btn-p btn-full btn-lg" data-ag-send><span data-ag-mode="si" data-i18n="ag_send">Ver horarios disponibles</span><span data-ag-mode="no" hidden data-i18n="ag_send_no">Enviar</span></button>
       ${back}
     </form>
     <div class="ag-err" data-ag-senderr role="alert" hidden>
@@ -1643,7 +1643,7 @@ function agTemplate(p, intro){
     <div class="ag-step" data-ag-step="nq" hidden>
       <h3 class="ag-q" id="${p}-n" tabindex="-1" data-i18n="ag_nq_t">Gracias por contarnos</h3>
       <p class="ag-txt" data-ag-nq="size" data-i18n="ag_nq_size">Por el tamaño de tu operación, hoy no es lo que más te conviene. Con lo que ya trae WhatsApp Business puedes ordenar mucho en una tarde: activa el mensaje de bienvenida y el de ausencia, carga tu catálogo con precios y crea respuestas rápidas para las preguntas que más te hacen. Si tu empresa crece, aquí estamos.</p>
-      <p class="ag-txt" data-ag-nq="list" hidden data-i18n="ag_nq_list">Para construir el asistente necesitamos tu lista de precios, aunque sea en Excel. Cuando la tengas, nos escribes y en 20 minutos te mostramos cómo quedaría.</p>
+      <p class="ag-txt" data-ag-nq="list" hidden data-i18n="ag_nq_list">Para construir el asistente necesitamos tu lista de precios, aunque sea en Excel. Cuando la tengas, nos escribes y en una llamada de 20 minutos te mostramos un ejemplo y te decimos cómo quedaría con tu lista.</p>
     </div>
   </div>
   <p class="ag-alt"><span data-i18n="ag_alt">¿Prefieres escribirnos?</span> <a href="${agWaHref('agenda')}" target="_blank" rel="noopener" data-ubic="agenda" data-i18n="ag_alt_wa">WhatsApp</a></p>`;
@@ -1693,6 +1693,12 @@ function agWire(box, origen){
     ans[q.k] = b.dataset.v;
     b.parentNode.querySelectorAll('.ag-opt').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     push({event:'qualify_step', paso: step, pregunta: q.k, respuesta: b.dataset.v});
+    if (step === 4) {
+      /* the last screen only promises a call and available times to the
+         answers that lead to the calendar */
+      const m = agDecide(ans).calificado === 'no' ? 'no' : 'si';
+      box.querySelectorAll('[data-ag-mode]').forEach(x => { x.hidden = x.dataset.agMode !== m; });
+    }
     show(step + 1);
   }));
   box.querySelectorAll('[data-ag-back]').forEach(b => b.addEventListener('click', () => {
@@ -1787,6 +1793,12 @@ function agWire(box, origen){
     serr.hidden = ok;
     serr.querySelector('[data-ag-calhint]').hidden = d.calificado === 'no';
     if (d.calificado === 'no') {
+      /* no WhatsApp offer to book the call next to the "not for you"
+         message, not even when FormSubmit fails (the registry beacon
+         already went out before the send) */
+      serr.hidden = true;
+      const alt = box.querySelector('.ag-alt');
+      if (alt) alt.hidden = true;
       const why = ans.personas === 'a' ? 'size' : 'list';
       box.querySelectorAll('[data-ag-nq]').forEach(x => { x.hidden = x.dataset.agNq !== why; });
       show('nq');
@@ -1794,8 +1806,11 @@ function agWire(box, origen){
       show('cal');
       agCalendly(box, origen, lead.nombre, lead.correo, say);
     }
-    say(ok ? (es() ? 'Datos enviados' : 'Details sent')
-           : (es() ? 'No pudimos enviar tus datos' : 'We could not send your details'));
+    /* the send error is only announced where it is shown */
+    if (ok || d.calificado !== 'no')
+      say(ok ? (es() ? 'Datos enviados' : 'Details sent')
+             : (es() ? 'No pudimos enviar tus datos' : 'We could not send your details'));
+    else say('');
   });
 }
 
