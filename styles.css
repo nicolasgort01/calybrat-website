@@ -87,9 +87,11 @@ main,nav,footer{position:relative;z-index:1}
 .card{background:linear-gradient(168deg,rgba(255,255,255,.042),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:var(--rl);position:relative;overflow:hidden}
 .card::after{content:'';position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)}
 
-/* Reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.rv.in{opacity:1;transform:none}
+/* Reveal. Content only starts hidden when JavaScript runs (the head
+   script adds .js to <html>), so without JS the page is fully visible. */
+.rv{transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv{opacity:0;transform:translateY(24px)}
+.js .rv.in{opacity:1;transform:none}
 
 /* ═══ NAV ══════════════════════════════════════════════════════════ */
 .nav{position:fixed;top:0;left:0;right:0;z-index:200;height:70px;transition:background .35s,border-color .35s,backdrop-filter .35s;border-bottom:1px solid transparent}
