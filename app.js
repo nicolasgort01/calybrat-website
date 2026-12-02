@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════
    CALYBRAT — landing page runtime
+   0. Configuration and measurement (runs first, isolated)
    1. Industry dataset (powers the live studio)
    2. i18n dictionary
    3. Studio engine
@@ -10,6 +11,233 @@
    it keeps the .js class (and the reveal animation). If this file never
    arrives, that script removes .js after 3 s and the page shows as is. */
 window.cbReady = true;
+
+/* ── 0. CONFIGURATION ────────────────────────────────────────────────
+   The only values to edit when going live. Empty means "off".        */
+var CB_CONFIG = {
+  GTM_ID: '',            // Tag Manager container (GTM-XXXXXXX). Empty = loads nothing
+  REGISTRO_URL: '',      // Apps Script web app URL ending in /exec. Empty = sends nothing
+  FORM_URL: 'https://formsubmit.co/ajax/nicolasgort@gmail.com',
+  CALENDLY_URL: 'https://calendly.com/contact-calybrat/30min',
+  WA_NUMERO: '573018827017',
+  VIDEO_A1: '',          // YouTube video id for the assistant video. Empty = hidden
+  POLITICA_VERSION: 'borrador-2026-12'
+};
+
+/* ── 0. MEASUREMENT ──────────────────────────────────────────────────
+   Tag Manager (inert without GTM_ID), click attribution, the WhatsApp
+   reference bridge, the lead registry beacon and the Calendly and FAQ
+   listeners. Each part has its own try/catch so nothing here can break
+   the page, and nothing below can stop it from running.              */
+var CB = window.CB = window.CB || {};
+(function(){
+  var C = CB_CONFIG;
+  window.dataLayer = window.dataLayer || [];
+  CB.push = function(o){ try { window.dataLayer.push(o); } catch(e) {} };
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e) {} }
+  function ssGet(k){ try { return sessionStorage.getItem(k); } catch(e) { return null; } }
+  function ssSet(k, v){ try { sessionStorage.setItem(k, v); } catch(e) {} }
+  CB.lsGet = lsGet; CB.lsSet = lsSet;
+
+  /* Tag Manager with consent by region: denied by default only in the
+     EEA, the UK and Switzerland, granted everywhere else, plus a short
+     notice that never blocks the page. Nothing loads without GTM_ID.  */
+  try {
+    if (C.GTM_ID) {
+      window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+      var TYPES = ['ad_storage','ad_user_data','ad_personalization','analytics_storage'];
+      var state = function(v){ var o = {}; TYPES.forEach(function(k){ o[k] = v; }); return o; };
+      var EEA_UK_CH = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT',
+        'LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
+      gtag('consent', 'default', state('granted'));
+      var regional = state('denied'); regional.region = EEA_UK_CH; regional.wait_for_update = 500;
+      gtag('consent', 'default', regional);
+      var saved = lsGet('cb_consent');
+      if (saved === 'granted' || saved === 'denied') gtag('consent', 'update', state(saved));
+      window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(C.GTM_ID);
+      (document.head || document.documentElement).appendChild(s);
+      if (saved !== 'granted' && saved !== 'denied' && document.body) {
+        /* built before the i18n capture runs, so its data-i18n texts
+           switch language like the rest of the page */
+        var n = document.createElement('div');
+        n.className = 'cb-consent'; n.id = 'cbConsent';
+        n.setAttribute('role', 'region'); n.setAttribute('aria-label', 'Cookies');
+        n.innerHTML = '<p><span data-i18n="ck_t">Usamos cookies de Google y Meta para medir qué anuncios y páginas funcionan. Puedes rechazarlas.</span> '
+          + '<a href="/politica-de-datos/" data-i18n="ck_pol">Política de datos</a></p>'
+          + '<div class="cb-consent-b"><button type="button" class="btn btn-g" data-c="denied" data-i18n="ck_no">Rechazar</button>'
+          + '<button type="button" class="btn btn-p" data-c="granted" data-i18n="ck_ok">Aceptar</button></div>';
+        n.addEventListener('click', function(e){
+          var b = e.target.closest && e.target.closest('[data-c]'); if (!b) return;
+          var v = b.getAttribute('data-c');
+          gtag('consent', 'update', state(v)); lsSet('cb_consent', v);
+          n.parentNode && n.parentNode.removeChild(n);
+          document.documentElement.classList.remove('cb-has-consent');
+        });
+        document.body.appendChild(n);
+        document.documentElement.classList.add('cb-has-consent');
+      }
+    }
+  } catch(e) {}
+
+  /* Click attribution, kept 90 days in localStorage (cb_attr). A new ad
+     click replaces the old one. A visit without click data only starts a
+     record (landing page and referrer) when there is none.            */
+  var KEYS = ['gclid','gbraid','wbraid','fbclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  CB.attr = {};
+  try {
+    var found = {};
+    var take = function(qs){
+      try {
+        var p = new URLSearchParams(qs);
+        KEYS.forEach(function(k){ var v = p.get(k); if (v && !found[k]) found[k] = String(v).slice(0, 150); });
+      } catch(e) {}
+    };
+    take(location.search);
+    var h = location.hash || '', q = h.indexOf('?');
+    if (q >= 0) take(h.slice(q + 1));            /* e.g. #agenda?utm_source=whatsapp */
+    else if (h.indexOf('=') > 0) take(h.slice(1));
+    var stored = null;
+    try { stored = JSON.parse(lsGet('cb_attr') || 'null'); } catch(e) {}
+    if (!stored || typeof stored !== 'object' || !stored.ts || Date.now() - stored.ts > 90 * 864e5) stored = null;
+    if (Object.keys(found).length || !stored) {
+      stored = found;
+      stored.landing = location.pathname.slice(0, 150);
+      stored.referente = (document.referrer || '').slice(0, 200);
+      stored.ts = Date.now();
+      lsSet('cb_attr', JSON.stringify(stored));
+    }
+    CB.attr = stored;
+    /* an anchor followed by a query (#agenda?utm_...) still scrolls to it */
+    if (q > 1) {
+      var id = decodeURIComponent(h.slice(1, q));
+      addEventListener('load', function(){ var el = document.getElementById(id); if (el) el.scrollIntoView(); });
+    }
+  } catch(e) {}
+  CB.fillAttr = function(root){
+    try {
+      (root || document).querySelectorAll('form [data-attr]').forEach(function(i){
+        i.value = CB.attr[i.getAttribute('data-attr')] || '';
+      });
+    } catch(e) {}
+  };
+  CB.fillAttr(document);
+
+  /* Registry: one JSON row per lead or WhatsApp click, sent as text/plain
+     (no CORS preflight) to the Apps Script that writes the sheet.     */
+  var FIELDS = ['tipo','ref','nombre','empresa','whatsapp','correo','cargo','sector','personas','volumen',
+    'precios','califica','prioridad','autorizacion','autorizacion_version','autorizacion_fecha','origen',
+    'pagina','landing','referente','gclid','gbraid','wbraid','fbclid','utm_source','utm_medium',
+    'utm_campaign','utm_content','utm_term','ts'];
+  CB.fila = function(tipo, datos){
+    var row = {}, a = CB.attr || {};
+    FIELDS.forEach(function(k){ row[k] = ''; });
+    ['landing','referente'].concat(KEYS).forEach(function(k){ row[k] = a[k] ? String(a[k]) : ''; });
+    row.tipo = tipo; row.pagina = location.pathname; row.ts = new Date().toISOString();
+    Object.keys(datos || {}).forEach(function(k){
+      if (k in row) row[k] = datos[k] == null ? '' : String(datos[k]);
+    });
+    return row;
+  };
+  CB.registro = function(row){
+    if (!C.REGISTRO_URL) return false;
+    var body = JSON.stringify(row);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(C.REGISTRO_URL, new Blob([body], {type: 'text/plain;charset=UTF-8'}))) return true;
+    } catch(e) {}
+    try {
+      fetch(C.REGISTRO_URL, {method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: {'Content-Type': 'text/plain;charset=UTF-8'}, body: body});
+      return true;
+    } catch(e) {}
+    return false;
+  };
+
+  /* WhatsApp reference bridge. A chat carries no gclid, so each wa.me
+     link gets a short code at the end of its pre-filled message: the
+     channel letter (G Google, M Meta, W the rest) plus 4 characters.
+     The same code is kept for the whole visit. Characters that are easy
+     to misread (0 O 1 I L) are left out.                              */
+  CB.canal = function(){
+    var a = CB.attr || {}, src = String(a.utm_source || '').toLowerCase();
+    if (a.gclid || a.gbraid || a.wbraid || src === 'google') return 'G';
+    if (a.fbclid || /^(meta|facebook|instagram|fb|ig)$/.test(src)) return 'M';
+    return 'W';
+  };
+  CB.waRef = function(){
+    var r = ssGet('cb_waref'), c = CB.canal();
+    if (!r || r.charAt(0) !== c) {
+      var A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', s = '';
+      for (var i = 0; i < 4; i++) {
+        var n = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(1))[0] : Math.floor(Math.random() * 256);
+        s += A.charAt(n % A.length);
+      }
+      r = c + s; ssSet('cb_waref', r);
+    }
+    return r;
+  };
+  var WA_TXT = {
+    es: {
+      def: 'Hola, vengo de calybrat.com y quiero saber cómo funcionaría en mi empresa.',
+      'agenda': 'Hola, vengo de calybrat.com. Prefiero escribirles por aquí para agendar la llamada de 20 minutos.',
+      'agenda-error': 'Hola, intenté agendar en calybrat.com y no pude enviar mis datos. Quiero agendar la llamada de 20 minutos.'
+    },
+    en: {
+      def: "Hi, I'm coming from calybrat.com and I'd like to know how it would work in my company.",
+      'agenda': "Hi, I'm coming from calybrat.com. I'd rather write here to book the 20-minute call.",
+      'agenda-error': "Hi, I tried to book on calybrat.com and couldn't send my details. I'd like to book the 20-minute call."
+    }
+  };
+  CB.waLink = function(ubic){
+    var T = WA_TXT[document.documentElement.lang === 'en' ? 'en' : 'es'];
+    return 'https://wa.me/' + C.WA_NUMERO + '?text=' + encodeURIComponent((T[ubic] || T.def) + ' (ref ' + CB.waRef() + ')');
+  };
+  var onWa = function(ev){
+    try {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href*="wa.me/"]') : null;
+      if (!a) return;
+      var ubic = a.getAttribute('data-ubic') || 'sin-ubicacion', ref = CB.waRef();
+      a.href = CB.waLink(ubic);
+      CB.push({event: 'whatsapp_click', ref: ref, ubicacion: ubic, pagina: location.pathname});
+      CB.registro(CB.fila('clic_wa', {ref: ref, origen: ubic}));
+    } catch(e) {}
+  };
+  document.addEventListener('click', onWa, true);
+  document.addEventListener('auxclick', onWa, true);
+
+  /* Calendly tells the parent page what happens inside its embed. Each
+     event is counted once per page view. Anything on the page can listen
+     with CB.onCalendly(fn).                                            */
+  var CAL = {'calendly.event_type_viewed': 'calendly_view', 'calendly.date_and_time_selected': 'calendly_time',
+             'calendly.event_scheduled': 'schedule_call'};
+  var calSeen = {}, calSubs = [];
+  CB.calOrigen = '';
+  CB.onCalendly = function(fn){ calSubs.push(fn); };
+  addEventListener('message', function(e){
+    try {
+      if (e.origin !== 'https://calendly.com' || !e.data || typeof e.data.event !== 'string') return;
+      var name = CAL[e.data.event];
+      if (name && !calSeen[name]) {
+        calSeen[name] = 1;
+        CB.push(name === 'schedule_call' ? {event: name, origen: CB.calOrigen} : {event: name});
+      }
+      calSubs.forEach(function(fn){ try { fn(e.data.event, e.data.payload || {}); } catch(x) {} });
+    } catch(x) {}
+  });
+
+  /* FAQ: <details data-faq="..."> pushes faq_open with its question */
+  document.addEventListener('toggle', function(e){
+    try {
+      var d = e.target;
+      if (!d || d.tagName !== 'DETAILS' || !d.open) return;
+      var s = d.querySelector('summary');
+      CB.push({event: 'faq_open', pregunta: (d.getAttribute('data-faq') || (s ? s.textContent : '')).trim().slice(0, 100)});
+    } catch(x) {}
+  }, true);
+})();
 
 /* ── 1. INDUSTRY DATASET ─────────────────────────────────────────
    Every string is {es, en}; numbers are shared. All figures are
@@ -931,7 +1159,10 @@ const EN = {
   /* footer */
   ft_tag:"AI and automation for companies. AI assistants on WhatsApp and real-time dashboards.",
   ft_prod:"Product", ft_comp:"Company", ft_cont:"Contact",
-  ft_how:"How it works", ft_test:"Testimonials", ft_diag:"Free assessment"
+  ft_how:"How it works", ft_test:"Testimonials", ft_diag:"Free assessment",
+  /* cookie notice (only shown when Tag Manager is on) */
+  ck_t:"We use Google and Meta cookies to measure which ads and pages work. You can decline them.",
+  ck_pol:"Data policy", ck_no:"Decline", ck_ok:"Accept"
 };
 
 const ES = {};            /* filled from the DOM on first load */
