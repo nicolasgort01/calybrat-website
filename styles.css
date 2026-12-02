@@ -616,3 +616,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=checkbox]:
   .wa-float.off{opacity:0;transform:translateY(14px);pointer-events:none}
   .cb-has-consent .wa-float{display:none}
 }
+
+/* ═══ DATA POLICY (/politica-de-datos/, Spanish only) ══════════════ */
+[data-lang-lock] .lang{display:none!important}
+.ft-pol{color:var(--t2);text-decoration:underline;text-underline-offset:2px;transition:.2s}
+.ft-pol:hover{color:var(--gold)}
+.legal{max-width:780px;margin:0 auto}
+.legal h1{font-family:var(--fd);font-size:clamp(30px,4.4vw,46px);font-weight:600;line-height:1.1;letter-spacing:-.03em;color:var(--t);text-wrap:balance}
+.legal-meta{margin-top:14px;font-size:13px;color:var(--m)}
+.legal-intro{margin-top:22px;font-size:16.5px;line-height:1.72;color:var(--t2)}
+.legal h2{margin:42px 0 12px;font-family:var(--fd);font-size:21px;font-weight:600;letter-spacing:-.015em;color:var(--t)}
+.legal p,.legal li{font-size:15px;line-height:1.75;color:var(--t2)}
+.legal p+p,.legal ul+p,.legal p+ul{margin-top:12px}
+.legal ul{display:flex;flex-direction:column;gap:8px;padding-left:22px;list-style:disc}
+.legal li::marker{color:var(--gold)}
+.legal a{color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+.legal b{font-weight:600;color:var(--t)}
+mark.tbd{padding:1px 6px;border-radius:5px;background:rgba(224,169,78,.18);color:var(--gold-b);font-weight:600}

@@ -1183,6 +1183,7 @@ const EN = {
   ft_how:"How it works", ft_test:"Testimonials", ft_diag:"Free assessment",
   /* nav and footer links added with /asistente-ia/ */
   n_cta_m:"Book 20 min", ft_call:"Book a 20-minute call", ia_more:"See how the assistant works →",
+  ft_pol:"Data policy",
   /* /asistente-ia/ */
   ai_eye:"We built it for a manufacturer in Bogotá",
   ai_h1:"An AI assistant that answers your customers with <em>your price list</em>",
@@ -1925,7 +1926,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   let saved = null;
   try { saved = localStorage.getItem('cb_lang'); } catch(e) {}
-  if (saved === 'en') applyLang('en');
+  /* pages with data-lang-lock (the data policy) stay in Spanish */
+  if (saved === 'en' && !document.documentElement.hasAttribute('data-lang-lock')) applyLang('en');
 
   if (cntObs) document.querySelectorAll('.count[data-target]').forEach(el=>cntObs.observe(el));
   try { initVideos(); } catch(e) {}
