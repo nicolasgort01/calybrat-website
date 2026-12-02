@@ -17,7 +17,7 @@ window.cbReady = true;
 var CB_CONFIG = {
   GTM_ID: '',            // Tag Manager container (GTM-XXXXXXX). Empty = loads nothing
   REGISTRO_URL: '',      // Apps Script web app URL ending in /exec. Empty = sends nothing
-  FORM_URL: 'https://formsubmit.co/ajax/nicolasgort@gmail.com',
+  FORM_URL: 'https://formsubmit.co/ajax/contact@calybrat.com',
   CALENDLY_URL: 'https://calendly.com/contact-calybrat/30min',
   WA_NUMERO: '573018827017',
   VIDEO_A1: '',          // YouTube video id for the assistant video. Empty = hidden
