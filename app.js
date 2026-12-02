@@ -1947,8 +1947,11 @@ document.addEventListener('DOMContentLoaded', ()=>{
 
   let saved = null;
   try { saved = localStorage.getItem('cb_lang'); } catch(e) {}
-  /* pages with data-lang-lock (the data policy) stay in Spanish */
-  if (saved === 'en' && !document.documentElement.hasAttribute('data-lang-lock')) applyLang('en');
+  /* pages with data-lang-lock (the data policy, no EN button) and with
+     data-lang-es (the ad landing page, whose EN button only lasts for
+     the visit) always open in Spanish, whatever was chosen before */
+  const docEl = document.documentElement;
+  if (saved === 'en' && !docEl.hasAttribute('data-lang-lock') && !docEl.hasAttribute('data-lang-es')) applyLang('en');
 
   if (cntObs) document.querySelectorAll('.count[data-target]').forEach(el=>cntObs.observe(el));
   try { initVideos(); } catch(e) {}
