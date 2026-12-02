@@ -1148,7 +1148,7 @@ const EN = {
   pr2_badge:"No upfront cost · You pay if you approve it", pr2_n:"2. Build",
   pr2_d:"We build the automation with your real information and leave it running. You do not pay to have it built.",
   pr2_f1:"With your prices, your catalogue and your data",
-  pr2_f2:"An AI assistant on WhatsApp, dashboards or automatic reports, depending on what you need",
+  pr2_f2:"An AI assistant on WhatsApp, quotes, orders, inventory, dashboards or automatic reports, depending on what you need",
   pr2_f3:"We check with you what can connect to the tools you already use",
   pr2_f4:"You decide with results in hand", pr2_cta:"Get started",
   pr3_n:"3. Monthly fee", pr3_amt:"Based on scope",
