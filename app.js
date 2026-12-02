@@ -1150,12 +1150,33 @@ const EN = {
   co_lbl:"Contact", co_h2:"Tell us how your company works",
   co_sub:"In a 20-minute call we tell you what is worth automating first: an AI assistant on WhatsApp, dashboards with your numbers, or both. Free and with no commitment.",
   ch_mail:"Email",
-  f_name:"Name", f_co:"Company", f_email:"Email", f_wa:"WhatsApp",
-  f_sec:"What sector are you in?", f_msg:"What would you like to automate, or see better?",
-  f_ph_name:"Your name", f_ph_co:"Your company name",
-  f_ph_msg:"E.g. I want WhatsApp to quote prices and take orders after hours, or to see every day how much we sold by channel.",
-  f_send:"Send message", f_note:"We reply within 4 business hours",
-  f_ok:"✓ Message sent! We will contact you very soon.",
+  /* agenda module */
+  ag_intro:"Book a 20-minute call. Answer 4 questions and pick a time.",
+  ag_de:"of", ag_back:"Back", ag_last:"Last step",
+  ag_q1:"What does your company do?",
+  ag_q1a:"We manufacture", ag_q1b:"We distribute or sell wholesale", ag_q1c:"We process food or beverages", ag_q1d:"Other",
+  ag_q2:"How many people work at your company?",
+  ag_q2a:"1 to 9", ag_q2b:"10 to 19", ag_q2c:"20 to 50", ag_q2d:"51 to 200", ag_q2e:"More than 200",
+  ag_q3:"How many orders, quotes or price questions do you get per week?",
+  ag_q3a:"Fewer than 10", ag_q3b:"10 to 50", ag_q3c:"More than 50",
+  ag_q4:"How do you give prices today?",
+  ag_q4a:"Excel price list", ag_q4b:"Siigo, Alegra or other software", ag_q4c:"An ERP",
+  ag_q4d:"We quote custom work with rules", ag_q4e:"We don't have a price list yet",
+  ag_f_t:"Who should we call?",
+  ag_nombre:"Name", ag_empresa:"Company", ag_wa:"WhatsApp", ag_correo:"Work email",
+  ag_cargo:"Role", ag_opc:"(optional)", ag_ph_mail:"name@company.com",
+  ag_auth:"I accept the <a href=\"/politica-de-datos/\" target=\"_blank\" rel=\"noopener\">Data Processing Policy</a> and authorize Calybrat to contact me by WhatsApp, email or phone about this request.",
+  ag_ferr:"Please check the highlighted fields to continue.",
+  ag_send:"See available times",
+  ag_senderr:"We couldn't send your details. Write to us on WhatsApp and we'll help you there.",
+  ag_wa_btn:"Write to us on WhatsApp", ag_calhint:"You can also pick a time below.",
+  ag_cal_t:"Pick a time for the 20-minute call",
+  ag_booked:"Done. Your call is booked. We'll message you on WhatsApp to confirm.",
+  ag_nq_t:"Thanks for telling us",
+  ag_nq_size:"Given the size of your operation, this is not the best fit for you today. What WhatsApp Business already includes can get a lot in order in one afternoon: turn on the welcome and away messages, load your catalogue with prices and create quick replies for the questions you get most. If your company grows, we're here.",
+  ag_nq_list:"To build the assistant we need your price list, even if it's in Excel. When you have it, write to us and in 20 minutes we'll show you how it would look.",
+  ag_alt:"Prefer to write to us?", ag_alt_wa:"WhatsApp",
+  ag_fb:"To book the 20-minute call, write to us on WhatsApp or pick a time on Calendly.",
   /* footer */
   ft_tag:"AI and automation for companies. AI assistants on WhatsApp and real-time dashboards.",
   ft_prod:"Product", ft_comp:"Company", ft_cont:"Contact",
@@ -1450,6 +1471,285 @@ function customIndustry(e){
   return false;
 }
 
+/* ── 3b. AGENDA MODULE ───────────────────────────────────────────────
+   One component for every [data-agenda="origin"] placeholder. Step 1:
+   four questions, one per screen. Step 2: contact details with an
+   explicit authorization. Step 3: the Calendly calendar when the
+   answers fit (or need review), or a useful way out when they do not.
+   The markup is rendered before the i18n capture, so its data-i18n
+   texts switch language like the rest of the page.                  */
+
+const AG_Q = [
+  {k:'sector',   t:'¿Qué hace tu empresa?', o:[['a','Fabricamos'],['b','Distribuimos o vendemos al por mayor'],['c','Procesamos alimentos o bebidas'],['d','Otro']]},
+  {k:'personas', t:'¿Cuántas personas trabajan en tu empresa?', o:[['a','1 a 9'],['b','10 a 19'],['c','20 a 50'],['d','51 a 200'],['e','Más de 200']]},
+  {k:'volumen',  t:'¿Cuántos pedidos, cotizaciones o preguntas de precio les llegan por semana?', o:[['a','Menos de 10'],['b','10 a 50'],['c','Más de 50']]},
+  {k:'precios',  t:'¿Cómo dan precios hoy?', o:[['a','Lista en Excel'],['b','Siigo, Alegra u otro programa'],['c','Un ERP'],['d','Cotizamos a la medida con reglas'],['e','Todavía no tenemos lista']]}
+];
+const AG_ATTR = ['gclid','gbraid','wbraid','fbclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term','landing','referente'];
+
+/* Web rule: 1 to 9 people or no price list does not fit. Sector "Other"
+   or more than 200 people needs review (they can still book, and the
+   team confirms by WhatsApp first). Priority A: 20 to 200 people.
+   Priority B: 10 to 19.                                              */
+function agDecide(r){
+  if (r.personas === 'a' || r.precios === 'e') return {calificado:'no', prioridad:''};
+  if (r.sector === 'd' || r.personas === 'e') return {calificado:'revisar', prioridad:''};
+  return {calificado:'si', prioridad: r.personas === 'b' ? 'B' : 'A'};
+}
+
+/* phone in E.164 for enhanced conversions; Colombian numbers get +57 */
+function agE164(v){
+  const s = String(v || '').trim(), d = s.replace(/\D/g, '');
+  if (!d) return '';
+  if (s.charAt(0) === '+') return '+' + d;
+  if (d.indexOf('00') === 0) return '+' + d.slice(2);
+  if (d.length === 10 && /^[36]/.test(d)) return '+57' + d;
+  return d.length >= 11 ? '+' + d : '';
+}
+
+/* static link; the click handler in section 0 swaps in the text for its
+   location and the visit's reference at the moment of the click */
+function agWaHref(){
+  return 'https://wa.me/' + CB_CONFIG.WA_NUMERO + '?text='
+    + encodeURIComponent('Hola, vengo de calybrat.com y quiero saber cómo funcionaría en mi empresa.');
+}
+
+function agTemplate(p, intro){
+  const back = '<button type="button" class="ag-back" data-ag-back><span aria-hidden="true">← </span><span data-i18n="ag_back">Volver</span></button>';
+  const steps = AG_Q.map((q, i) => `
+    <div class="ag-step" data-ag-step="${i+1}"${i ? ' hidden' : ''}>
+      <div class="ag-prog"><span class="ag-bar" aria-hidden="true"><i style="width:${(i+1)*25}%"></i></span><span class="ag-n">${i+1} <span data-i18n="ag_de">de</span> 4</span></div>
+      <h3 class="ag-q" id="${p}-q${i+1}" tabindex="-1" data-i18n="ag_q${i+1}">${q.t}</h3>
+      <div class="ag-opts" role="group" aria-labelledby="${p}-q${i+1}">${q.o.map(o =>
+        `<button type="button" class="ag-opt" data-v="${o[0]}" aria-pressed="false" data-i18n="ag_q${i+1}${o[0]}">${o[1]}</button>`).join('')}</div>
+      ${i ? back : ''}
+    </div>`).join('');
+  const hidden = AG_ATTR.map(k => `<input type="hidden" name="${k}" data-attr="${k}">`).join('');
+  return `
+  <div class="form ag-box">
+    <p class="sr-only" aria-live="polite" data-ag-live></p>
+    ${intro ? '<p class="ag-intro" data-i18n="ag_intro">Agenda una llamada de 20 minutos. Responde 4 preguntas y elige un horario.</p>' : ''}
+    ${steps}
+    <form class="ag-step ag-form" data-ag-step="5" hidden novalidate>
+      <div class="ag-prog"><span class="ag-bar" aria-hidden="true"><i style="width:100%"></i></span><span class="ag-n" data-i18n="ag_last">Último paso</span></div>
+      <h3 class="ag-q" id="${p}-f" tabindex="-1" data-i18n="ag_f_t">¿A quién llamamos?</h3>
+      <div class="frow">
+        <div class="fg"><label for="${p}-nombre" data-i18n="ag_nombre">Nombre</label><input id="${p}-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required></div>
+        <div class="fg"><label for="${p}-empresa" data-i18n="ag_empresa">Empresa</label><input id="${p}-empresa" name="empresa" type="text" autocomplete="organization" maxlength="100" required></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label for="${p}-wa" data-i18n="ag_wa">WhatsApp</label><input id="${p}-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+57 300 000 0000" maxlength="25" required></div>
+        <div class="fg"><label for="${p}-correo" data-i18n="ag_correo">Correo de trabajo</label><input id="${p}-correo" name="correo" type="email" autocomplete="email" data-i18n-placeholder="ag_ph_mail" placeholder="nombre@empresa.com" maxlength="120" required></div>
+      </div>
+      <div class="fg"><label for="${p}-cargo"><span data-i18n="ag_cargo">Cargo</span> <span class="ag-opc" data-i18n="ag_opc">(opcional)</span></label><input id="${p}-cargo" name="cargo" type="text" autocomplete="organization-title" maxlength="80"></div>
+      ${hidden}
+      <div class="ag-hp" aria-hidden="true"><label for="${p}-hp">_honey</label><input id="${p}-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
+      <div class="ag-check"><input type="checkbox" id="${p}-ok" name="autorizacion" value="si" required><label for="${p}-ok" data-i18n-html="ag_auth">Acepto la <a href="/politica-de-datos/" target="_blank" rel="noopener">Política de tratamiento de datos</a> y autorizo a Calybrat a contactarme por WhatsApp, correo o teléfono sobre esta solicitud.</label></div>
+      <p class="ag-err" data-ag-ferr role="alert" hidden data-i18n="ag_ferr">Revisa los campos marcados para continuar.</p>
+      <button type="submit" class="btn btn-p btn-full btn-lg" data-ag-send><span data-i18n="ag_send">Ver horarios disponibles</span></button>
+      ${back}
+    </form>
+    <div class="ag-err" data-ag-senderr role="alert" hidden>
+      <p data-i18n="ag_senderr">No pudimos enviar tus datos. Escríbenos por WhatsApp y te atendemos por ahí.</p>
+      <a class="btn btn-g" href="${agWaHref('agenda-error')}" target="_blank" rel="noopener" data-ubic="agenda-error" data-i18n="ag_wa_btn">Escríbenos por WhatsApp</a>
+      <p class="ag-err-s" data-ag-calhint data-i18n="ag_calhint">También puedes elegir un horario aquí abajo.</p>
+    </div>
+    <div class="ag-step" data-ag-step="cal" hidden>
+      <h3 class="ag-q" id="${p}-c" tabindex="-1" data-i18n="ag_cal_t">Elige un horario para la llamada de 20 minutos</h3>
+      <p class="ag-ok" data-ag-booked hidden data-i18n="ag_booked">Listo. Quedó agendada tu llamada. Te escribimos por WhatsApp para confirmar.</p>
+      <div class="ag-cal" data-ag-cal></div>
+    </div>
+    <div class="ag-step" data-ag-step="nq" hidden>
+      <h3 class="ag-q" id="${p}-n" tabindex="-1" data-i18n="ag_nq_t">Gracias por contarnos</h3>
+      <p class="ag-txt" data-ag-nq="size" data-i18n="ag_nq_size">Por el tamaño de tu operación, hoy no es lo que más te conviene. Con lo que ya trae WhatsApp Business puedes ordenar mucho en una tarde: activa el mensaje de bienvenida y el de ausencia, carga tu catálogo con precios y crea respuestas rápidas para las preguntas que más te hacen. Si tu empresa crece, aquí estamos.</p>
+      <p class="ag-txt" data-ag-nq="list" hidden data-i18n="ag_nq_list">Para construir el asistente necesitamos tu lista de precios, aunque sea en Excel. Cuando la tengas, nos escribes y en 20 minutos te mostramos cómo quedaría.</p>
+    </div>
+  </div>
+  <p class="ag-alt"><span data-i18n="ag_alt">¿Prefieres escribirnos?</span> <a href="${agWaHref('agenda')}" target="_blank" rel="noopener" data-ubic="agenda" data-i18n="ag_alt_wa">WhatsApp</a></p>`;
+}
+
+function agFallback(){
+  return `<div class="form ag-box"><p class="ag-intro" data-i18n="ag_fb">Para agendar la llamada de 20 minutos, escríbenos por WhatsApp o elige un horario en Calendly.</p>
+    <p class="ag-alt"><a href="${agWaHref('agenda')}" target="_blank" rel="noopener" data-ubic="agenda">WhatsApp</a> · <a href="${CB_CONFIG.CALENDLY_URL}" target="_blank" rel="noopener">Calendly</a></p></div>`;
+}
+
+function initAgendas(){
+  document.querySelectorAll('[data-agenda]').forEach((box, ix) => {
+    if (box.dataset.agReady) return;
+    box.dataset.agReady = '1';
+    try {
+      box.innerHTML = agTemplate('ag' + ix, box.hasAttribute('data-intro'));
+      if (window.CB && CB.fillAttr) CB.fillAttr(box);
+      agWire(box, box.getAttribute('data-agenda') || 'agenda');
+    } catch(e) {
+      box.innerHTML = agFallback();
+    }
+  });
+}
+
+function agWire(box, origen){
+  const push = o => { if (window.CB && CB.push) CB.push(o); };
+  const ans = {};
+  let started = false, sending = false, done = false;
+  const steps = [...box.querySelectorAll('[data-ag-step]')];
+  const live = box.querySelector('[data-ag-live]');
+  const say = t => { if (!live) return; live.textContent = ''; setTimeout(()=>{ live.textContent = t; }, 40); };
+  const es = () => lang !== 'en';
+
+  const show = id => {
+    steps.forEach(s => { s.hidden = s.dataset.agStep !== String(id); });
+    const cur = steps.find(s => s.dataset.agStep === String(id));
+    const h = cur && cur.querySelector('.ag-q');
+    const top = box.getBoundingClientRect().top;
+    if (top < 76) scrollTo({top: scrollY + top - 90, behavior: prefersReduced() ? 'auto' : 'smooth'});
+    if (h) h.focus({preventScroll:true});
+  };
+
+  box.querySelectorAll('.ag-opt').forEach(b => b.addEventListener('click', () => {
+    if (done) return;
+    const step = +b.closest('[data-ag-step]').dataset.agStep, q = AG_Q[step-1];
+    if (!started) { started = true; push({event:'form_start', origen}); }
+    ans[q.k] = b.dataset.v;
+    b.parentNode.querySelectorAll('.ag-opt').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    push({event:'qualify_step', paso: step, pregunta: q.k, respuesta: b.dataset.v});
+    show(step + 1);
+  }));
+  box.querySelectorAll('[data-ag-back]').forEach(b => b.addEventListener('click', () => {
+    if (!done) show(+b.closest('[data-ag-step]').dataset.agStep - 1);
+  }));
+
+  const form = box.querySelector('form.ag-form');
+  /* a field stops being marked as soon as it is corrected */
+  const clearMark = e => {
+    const t = e.target;
+    if (!t || !t.hasAttribute || !t.hasAttribute('aria-invalid')) return;
+    t.removeAttribute('aria-invalid');
+    if (!form.querySelector('[aria-invalid]')) form.querySelector('[data-ag-ferr]').hidden = true;
+  };
+  form.addEventListener('input', clearMark);
+  form.addEventListener('change', clearMark);
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    if (sending || done) return;
+    const f = n => form.elements[n];
+    const v = n => (f(n) && f(n).value || '').trim();
+    const bad = [];
+    if (!v('nombre')) bad.push('nombre');
+    if (!v('empresa')) bad.push('empresa');
+    const digits = v('whatsapp').replace(/\D/g, '');
+    if (digits.length < 8 || digits.length > 15) bad.push('whatsapp');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('correo'))) bad.push('correo');
+    if (!f('autorizacion').checked) bad.push('autorizacion');
+    form.querySelectorAll('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid'));
+    const ferr = form.querySelector('[data-ag-ferr]');
+    if (bad.length) {
+      bad.forEach(n => f(n).setAttribute('aria-invalid', 'true'));
+      ferr.hidden = false;
+      f(bad[0]).focus();
+      return;
+    }
+    ferr.hidden = true;
+    if (window.CB && CB.fillAttr) CB.fillAttr(box);
+
+    const d = agDecide(ans);
+    const label = k => {
+      const q = AG_Q.find(x => x.k === k), o = q && q.o.find(x => x[0] === ans[k]);
+      return o ? o[0] + ') ' + o[1] : '';
+    };
+    let ref = ''; try { ref = sessionStorage.getItem('cb_waref') || ''; } catch(e) {}
+    const lead = {
+      ref, nombre: v('nombre'), empresa: v('empresa'), whatsapp: v('whatsapp'), correo: v('correo'), cargo: v('cargo'),
+      sector: label('sector'), personas: label('personas'), volumen: label('volumen'), precios: label('precios'),
+      califica: d.calificado, prioridad: d.prioridad, autorizacion: 'si',
+      autorizacion_version: CB_CONFIG.POLITICA_VERSION, autorizacion_fecha: new Date().toISOString(), origen
+    };
+    const honey = v('_honey');
+    const row = (window.CB && CB.fila) ? CB.fila('lead', lead) : Object.assign({tipo:'lead'}, lead);
+
+    sending = true;
+    const btn = form.querySelector('[data-ag-send]'), old = btn.innerHTML;
+    btn.disabled = true; btn.textContent = es() ? 'Enviando…' : 'Sending…';
+    say(es() ? 'Enviando tus datos' : 'Sending your details');
+
+    let ok = false;
+    if (honey) {
+      ok = true;  /* a robot filled the hidden field: send nothing */
+    } else {
+      if (window.CB && CB.registro) CB.registro(row);
+      const mail = Object.assign({}, row, {
+        email: row.correo,
+        _subject: 'Solicitud de llamada · ' + ({si:'Califica', revisar:'A revisar', no:'No califica'}[d.calificado])
+          + (d.prioridad ? ' ' + d.prioridad : '') + ' · ' + lead.empresa,
+        _template: 'table', _captcha: 'false'
+      });
+      delete mail.correo; delete mail.tipo;
+      try {
+        const ctl = ('AbortController' in window) ? new AbortController() : null;
+        const timer = ctl ? setTimeout(() => ctl.abort(), 15000) : null;
+        const res = await fetch(CB_CONFIG.FORM_URL, {method:'POST',
+          headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+          body: JSON.stringify(mail), signal: ctl ? ctl.signal : undefined});
+        if (timer) clearTimeout(timer);
+        if (res.ok) {
+          let j = {}; try { j = await res.json(); } catch(e) {}
+          ok = String(j.success) === 'true';
+        }
+      } catch(e) { ok = false; }
+      if (ok) push({event:'generate_lead', calificado: d.calificado, prioridad: d.prioridad, origen,
+        sector: ans.sector || '', personas: ans.personas || '', volumen: ans.volumen || '', precios: ans.precios || '',
+        user_data: {email: lead.correo.toLowerCase(), phone_number: agE164(lead.whatsapp)}});
+    }
+    sending = false; done = true;
+    btn.disabled = false; btn.innerHTML = old;
+
+    const serr = box.querySelector('[data-ag-senderr]');
+    serr.hidden = ok;
+    serr.querySelector('[data-ag-calhint]').hidden = d.calificado === 'no';
+    if (d.calificado === 'no') {
+      const why = ans.personas === 'a' ? 'size' : 'list';
+      box.querySelectorAll('[data-ag-nq]').forEach(x => { x.hidden = x.dataset.agNq !== why; });
+      show('nq');
+    } else {
+      show('cal');
+      agCalendly(box, origen, lead.nombre, lead.correo, say);
+    }
+    say(ok ? (es() ? 'Datos enviados' : 'Details sent')
+           : (es() ? 'No pudimos enviar tus datos' : 'We could not send your details'));
+  });
+}
+
+/* Calendly inline, loaded only now, with the same URL its own widget
+   builds (embed_domain and embed_type make it report to this page),
+   name, email and UTM pre-filled and the cookie banner hidden.      */
+function agCalendly(box, origen, nombre, correo, say){
+  const slot = box.querySelector('[data-ag-cal]');
+  if (!slot || slot.querySelector('iframe')) return;
+  const a = (window.CB && CB.attr) || {};
+  const q = {embed_domain:'calybrat.com', embed_type:'Inline', hide_gdpr_banner:'1'};
+  if (nombre) q.name = nombre;
+  if (correo) q.email = correo;
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k => { if (a[k]) q[k] = a[k]; });
+  const url = CB_CONFIG.CALENDLY_URL + (CB_CONFIG.CALENDLY_URL.indexOf('?') < 0 ? '?' : '&')
+    + Object.keys(q).map(k => k + '=' + encodeURIComponent(q[k])).join('&');
+  const fr = document.createElement('iframe');
+  fr.src = url;
+  fr.title = lang === 'en' ? 'Calendly: pick a time' : 'Calendly: elige un horario';
+  slot.appendChild(fr);
+  if (!window.CB) return;
+  CB.calOrigen = origen;
+  CB.onCalendly((ev, payload) => {
+    if (ev === 'calendly.page_height' && payload && payload.height) {
+      const px = parseInt(payload.height, 10);
+      if (px > 400 && px < 2600) fr.style.height = px + 'px';
+    }
+    if (ev === 'calendly.event_scheduled') {
+      const ok = box.querySelector('[data-ag-booked]');
+      if (ok) ok.hidden = false;
+      say(lang === 'en' ? 'Your call is booked' : 'Quedó agendada tu llamada');
+    }
+  });
+}
+
 /* ── 4. PAGE INTERACTIONS ────────────────────────────────────────── */
 
 /* scroll reveal (without IntersectionObserver everything shows at once) */
@@ -1481,6 +1781,9 @@ document.addEventListener('DOMContentLoaded', ()=>{
      first so content never stays hidden if a later step fails. */
   document.querySelectorAll('.rv').forEach(el=> revObs ? revObs.observe(el) : el.classList.add('in'));
   const yr = Q('#yr'); if (yr) yr.textContent = new Date().getFullYear();
+
+  /* rendered before captureES so its Spanish texts become the source */
+  try { initAgendas(); } catch(e) {}
 
   captureES();
   buildMarquee(); buildChips(); buildIndCards(); buildSectorSelect();
@@ -1528,26 +1831,8 @@ document.addEventListener('DOMContentLoaded', ()=>{
   /* a cross-page link like ../index.html#modulos should land on that tab, not just the tab bar */
   if (location.hash && TAB_IDS.includes(location.hash.slice(1))) showTab(location.hash.slice(1));
 
-  /* contact form (only the dedicated /contacto/ page has one now) */
-  const form = Q('#cform');
-  if (form) form.addEventListener('submit', async ev=>{
-    ev.preventDefault();
-    const btn = form.querySelector('button[type=submit]');
-    const old = btn.textContent;
-    btn.textContent = lang === 'es' ? 'Enviando…' : 'Sending…';
-    btn.disabled = true;
-    try {
-      await fetch(form.action, {method:'POST', body:new FormData(form), headers:{'Accept':'application/json'}});
-      form.reset();
-      Q('#fok').style.display = 'block';
-      Q('#fok').scrollIntoView({behavior:'smooth', block:'center'});
-    } catch(err) {
-      window.location.href = 'mailto:contact@calybrat.com?subject=' +
-        encodeURIComponent('Consulta desde calybrat.com');
-    } finally {
-      btn.textContent = old; btn.disabled = false;
-    }
-  });
+  /* forms: the agenda module (section 3b) wires its own form; no page
+     depends on a fixed #cform anymore */
 });
 
 /* remember language choice */
