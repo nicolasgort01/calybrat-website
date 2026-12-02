@@ -1091,7 +1091,7 @@ const EN = {
   mo5_t:"Production & Projects", mo5_d:"Work order progress, bottlenecks, real cost per batch and on-time delivery.",
   mo6_t:"Payroll & People", mo6_d:"True labor cost with benefits, load by area, turnover and pending vacation.",
   mo7_t:"Logistics & Dispatch", mo7_d:"On-time delivery, cost per route, returns and carrier performance.",
-  mo8_t:"Finance & Tax", mo8_d:"Projected cash flow, P&amp;L by line, tax calendar, VAT and withholdings without surprises.",
+  mo8_t:"Finance & Tax", mo8_d:"Projected cash flow, P&L by line, tax calendar, VAT and withholdings without surprises.",
   mo9_t:"AI Agent", mo9_d:"The module that changes everything. Ask in plain language, cross departments, spot patterns — and get told what to do, not just what happened.",
   mt_rt:"Real time", mt_chan:"By channel", mt_goal:"Target vs actual", mt_alert:"Alerts", mt_aging:"Aging",
   mt_multi:"Multi-warehouse", mt_rot:"Turnover", mt_cost:"Real cost", mt_prest:"Benefits", mt_area:"By area",
