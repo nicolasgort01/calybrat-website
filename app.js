@@ -999,13 +999,13 @@ const EN = {
   tab_modulos:"Modules", tab_casos:"Case studies", tab_industrias:"Industries",
   sn_problem:"The problem", sn_demo:"Demo & product", sn_contact:"Contact",
   dt_cta:"Open the interactive demo →", pt_from:"Upfront cost", pt_cta:"See how we charge →",
-  n_pri:"Pricing", n_mod:"Modules", n_cta:"Free assessment",
+  n_pri:"Pricing", n_mod:"Modules", n_cta:"Book 20 min",
   /* hero */
   h_eye:"Already implemented in manufacturing, distribution and restaurants",
   h_title:"Your WhatsApp,<br>answered by AI.<br><em>Your numbers, in&nbsp;real time.</em>",
   h_sub:"We set up an AI assistant on your company's WhatsApp. It answers with your prices, takes orders and hands your team whatever needs a person. We also connect Siigo, Alegra or your spreadsheets to dashboards that update on their own.",
-  h_cta1:"See the dashboard demo", h_cta2:"Book an assessment",
-  h_meta:"Free assessment · We build it at <b>no upfront cost</b> · You only pay if it works for you",
+  h_cta1:"See the dashboard demo", h_cta2:"Book a 20-minute call",
+  h_meta:"You don't pay to have it built · You pay a monthly fee <b>from the moment you approve it</b>",
   tg1:"We optimize", tg2:"We automate", tg3:"We grow your business",
   cf_sync:"Synced with Siigo", cf_ai:"Assistant answering on WhatsApp",
   k_sales:"Monthly sales", k_ar:"Overdue AR", k_ar_d:"3 clients", k_ar_d2:"3 clients · 30+ days",
@@ -1054,7 +1054,7 @@ const EN = {
   ia5_t:"Handoff to an advisor", ia5_d:"Anything that needs a person goes to your team with the full conversation.",
   ia_pr_t:"Already implemented", ia_pr_d:"For a manufacturer in Bogotá: it gives catalogue prices, calculates freight and generates a payment link for the exact amount. For custom orders, it fills in the spec sheet and alerts the sales advisor.", ia_pr_tag:"Manufacturing · Bogotá",
   iw_lbl:"How we start",
-  iw1_t:"Free assessment", iw1_d:"A 20-minute call. We look at your operation and tell you what is worth automating first.",
+  iw1_t:"20-minute call", iw1_d:"We look at your operation and tell you what is worth automating first.",
   iw2_t:"We build it at no cost", iw2_d:"We set it up with your catalogue, your prices and your data. You do not pay to have it built.",
   iw3_t:"You see it working", iw3_d:"You test it with your real information before you decide.",
   iw4_t:"You only pay if it works for you", iw4_d:"The monthly fee starts once you see it working and approve it. The amount depends on scope and is fixed in the quote.",
@@ -1131,8 +1131,8 @@ const EN = {
   pc_sub:"We build the automation with your data and get it running at no cost. The monthly fee only starts once you approve it. If you decide not to continue, you pay nothing.",
   pr1_n:"1. Assessment", pr1_d:"We learn how your company runs today and tell you what is worth automating first.",
   pr1_f1:"A short call, by phone or Google Meet", pr1_f2:"We review your processes and the information you already have",
-  pr1_f3:"You leave with a concrete recommendation", pr1_f4:"No commitment", pr1_cta:"Book an assessment",
-  pr2_badge:"No upfront cost", pr2_n:"2. Build",
+  pr1_f3:"You leave with a concrete recommendation", pr1_f4:"No commitment: you only pay if you approve what we build", pr1_cta:"Book a 20-minute call",
+  pr2_badge:"No upfront cost · You pay if you approve it", pr2_n:"2. Build",
   pr2_d:"We build the automation with your real information and leave it running. You do not pay to have it built.",
   pr2_f1:"With your prices, your catalogue and your data",
   pr2_f2:"An AI assistant on WhatsApp, dashboards or automatic reports, depending on what you need",
@@ -1145,10 +1145,10 @@ const EN = {
   /* cta */
   cta_h:"With data in real time,<br><span class=\"gold\">Mondays change.</span>",
   cta_s:"You open the dashboard before the meeting and you already know how the week closed, which client to call today and which SKU is losing margin. You call nobody. You wait for nobody. You decide.",
-  cta_b1:"Book a free assessment", cta_n:"We reply within 4 business hours · Free · No commitment",
+  cta_b1:"Book a 20-minute call", cta_n:"We reply within 4 business hours · You don't pay to have it built · You pay a monthly fee from the moment you approve it",
   /* contact */
   co_lbl:"Contact", co_h2:"Tell us how your company works",
-  co_sub:"In a 20-minute call we tell you what is worth automating first: an AI assistant on WhatsApp, dashboards with your numbers, or both. Free and with no commitment.",
+  co_sub:"In a 20-minute call we tell you what is worth automating first: an AI assistant on WhatsApp, dashboards with your numbers, or both. You don't pay to have it built. You pay a monthly fee from the moment you approve it.",
   ch_mail:"Email",
   /* agenda module */
   ag_intro:"Book a 20-minute call. Answer 4 questions and pick a time.",
@@ -1180,7 +1180,7 @@ const EN = {
   /* footer */
   ft_tag:"AI and automation for companies. AI assistants on WhatsApp and real-time dashboards.",
   ft_prod:"Product", ft_comp:"Company", ft_cont:"Contact",
-  ft_how:"How it works", ft_test:"Testimonials", ft_diag:"Free assessment",
+  ft_how:"How it works", ft_test:"Testimonials", ft_diag:"Book a 20-minute call",
   /* nav and footer links added with /asistente-ia/ */
   n_cta_m:"Book 20 min", ft_call:"Book a 20-minute call", ia_more:"See how the assistant works →",
   ft_pol:"Data policy",
