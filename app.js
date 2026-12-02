@@ -84,8 +84,12 @@ var CB = window.CB = window.CB || {};
   } catch(e) {}
 
   /* Click attribution, kept 90 days in localStorage (cb_attr). A new ad
-     click replaces the old one. A visit without click data only starts a
-     record (landing page and referrer) when there is none.            */
+     click (gclid, gbraid, wbraid or fbclid) always replaces the record.
+     Tags without a click id, like the links sent from the WhatsApp chat
+     (utm_source=whatsapp), only replace a record that has no ad click,
+     so the Google click of that visitor is kept. A visit without any
+     data only starts a record (landing page and referrer) when there is
+     none.                                                             */
   var KEYS = ['gclid','gbraid','wbraid','fbclid','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
   CB.attr = {};
   try {
@@ -103,7 +107,9 @@ var CB = window.CB = window.CB || {};
     var stored = null;
     try { stored = JSON.parse(lsGet('cb_attr') || 'null'); } catch(e) {}
     if (!stored || typeof stored !== 'object' || !stored.ts || Date.now() - stored.ts > 90 * 864e5) stored = null;
-    if (Object.keys(found).length || !stored) {
+    var CLIC = ['gclid','gbraid','wbraid','fbclid'];
+    var conClic = function(o){ return !!o && CLIC.some(function(k){ return o[k]; }); };
+    if (conClic(found) || !stored || (Object.keys(found).length && !conClic(stored))) {
       stored = found;
       stored.landing = location.pathname.slice(0, 150);
       stored.referente = (document.referrer || '').slice(0, 200);
