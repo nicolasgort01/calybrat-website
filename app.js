@@ -21,7 +21,7 @@ var CB_CONFIG = {
   CALENDLY_URL: 'https://calendly.com/contact-calybrat/30min',
   WA_NUMERO: '573018827017',
   VIDEO_A1: '',          // YouTube video id for the assistant video. Empty = hidden
-  POLITICA_VERSION: '2026-12-05'
+  POLITICA_VERSION: '2026-12-02'
 };
 
 /* ── 0. MEASUREMENT ──────────────────────────────────────────────────
