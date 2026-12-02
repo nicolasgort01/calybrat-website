@@ -1199,6 +1199,7 @@ const EN = {
   ai_ex_tag:"Example with sample data", ai_vid:"Watch the example on video",
   ai_ex_note:"This is how an assistant we built answers with a sample price list. Yours uses your catalogue and your rules.",
   ai_pq_lbl:"Who it's for", ai_pq_h2:"For companies that sell over WhatsApp every day",
+  ai_pq_dolor:"Your customer asks two or three suppliers “how much?” at the same time and buys from the first one to answer.",
   ai_pq_out:"If you get few messages, WhatsApp Business automatic replies may be enough. We'll tell you frankly on the call.",
   ai_pq1:"Your company gets customer chats every day.", ai_pq2:"You have a price list or catalogue, even if it's in Excel.",
   ai_pq3:"You quote, take orders or calculate freight by hand.", ai_pq4:"Your sales team can't keep up or is out on the road.",
