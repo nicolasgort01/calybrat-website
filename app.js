@@ -21,7 +21,7 @@ var CB_CONFIG = {
   CALENDLY_URL: 'https://calendly.com/contact-calybrat/30min',
   WA_NUMERO: '573018827017',
   VIDEO_A1: '',          // YouTube video id for the assistant video. Empty = hidden
-  POLITICA_VERSION: 'borrador-2026-12'
+  POLITICA_VERSION: '2026-12-05'
 };
 
 /* ── 0. MEASUREMENT ──────────────────────────────────────────────────
@@ -1178,7 +1178,7 @@ const EN = {
   ag_f_t:"Who should we call?", ag_f_t_no:"Your contact details",
   ag_nombre:"Name", ag_empresa:"Company", ag_wa:"WhatsApp", ag_correo:"Work email",
   ag_cargo:"Role", ag_opc:"(optional)", ag_ph_mail:"name@company.com",
-  ag_auth:"I accept the <a href=\"/politica-de-datos/\" target=\"_blank\" rel=\"noopener\">Data Processing Policy</a> and authorize Calybrat to contact me by WhatsApp, email or phone about this request.",
+  ag_auth:"I accept the <a href=\"/politica-de-datos/\" target=\"_blank\" rel=\"noopener\">Data Processing Policy</a> and authorize Nicolás González, who operates under the Calybrat brand, to contact me by WhatsApp, email or phone about this request.",
   ag_ferr:"Please check the highlighted fields to continue.",
   ag_send:"See available times", ag_send_no:"Send",
   ag_senderr:"We couldn't send your details. Write to us on WhatsApp and we'll help you there.",
@@ -1645,7 +1645,7 @@ function agTemplate(p, intro){
       <div class="fg"><label for="${p}-cargo"><span data-i18n="ag_cargo">Cargo</span> <span class="ag-opc" data-i18n="ag_opc">(opcional)</span></label><input id="${p}-cargo" name="cargo" type="text" autocomplete="organization-title" maxlength="80"></div>
       ${hidden}
       <div class="ag-hp" aria-hidden="true"><label for="${p}-hp">_honey</label><input id="${p}-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
-      <div class="ag-check"><input type="checkbox" id="${p}-ok" name="autorizacion" value="si" required><label for="${p}-ok" data-i18n-html="ag_auth">Acepto la <a href="/politica-de-datos/" target="_blank" rel="noopener">Política de tratamiento de datos</a> y autorizo a Calybrat a contactarme por WhatsApp, correo o teléfono sobre esta solicitud.</label></div>
+      <div class="ag-check"><input type="checkbox" id="${p}-ok" name="autorizacion" value="si" required><label for="${p}-ok" data-i18n-html="ag_auth">Acepto la <a href="/politica-de-datos/" target="_blank" rel="noopener">Política de tratamiento de datos</a> y autorizo a Nicolás González, que usa la marca Calybrat, a contactarme por WhatsApp, correo o teléfono sobre esta solicitud.</label></div>
       <p class="ag-err" data-ag-ferr role="alert" hidden data-i18n="ag_ferr">Revisa los campos marcados para continuar.</p>
       <button type="submit" class="btn btn-p btn-full btn-lg" data-ag-send><span data-ag-mode="si" data-i18n="ag_send">Ver horarios disponibles</span><span data-ag-mode="no" hidden data-i18n="ag_send_no">Enviar</span></button>
       ${back}
