@@ -66,7 +66,7 @@ var CB = window.CB = window.CB || {};
         var n = document.createElement('div');
         n.className = 'cb-consent'; n.id = 'cbConsent';
         n.setAttribute('role', 'region'); n.setAttribute('aria-label', 'Cookies');
-        n.innerHTML = '<p><span data-i18n="ck_t">Usamos cookies de Google y Meta para medir qué anuncios y páginas funcionan. Puedes rechazarlas.</span> '
+        n.innerHTML = '<p><span data-i18n="ck_t">Usamos cookies de Google y Meta para medir qué anuncios funcionan y para mostrarte anuncios de Calybrat. Puedes rechazarlas.</span> '
           + '<a href="/politica-de-datos/" data-i18n="ck_pol">Política de datos</a></p>'
           + '<div class="cb-consent-b"><button type="button" class="btn btn-g" data-c="denied" data-i18n="ck_no">Rechazar</button>'
           + '<button type="button" class="btn btn-p" data-c="granted" data-i18n="ck_ok">Aceptar</button></div>';
@@ -1263,7 +1263,7 @@ const EN = {
   ai_ci_n:"You don't pay to have it built. You pay a monthly fee from the moment you approve it.",
   ai_float:"Write to us on WhatsApp",
   /* cookie notice (only shown when Tag Manager is on) */
-  ck_t:"We use Google and Meta cookies to measure which ads and pages work. You can decline them.",
+  ck_t:"We use Google and Meta cookies to measure which ads work and to show you Calybrat ads. You can decline them.",
   ck_pol:"Data policy", ck_no:"Decline", ck_ok:"Accept"
 };
 
