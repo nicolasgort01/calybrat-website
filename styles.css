@@ -635,3 +635,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=checkbox]:
 mark.tbd{padding:1px 6px;border-radius:5px;background:rgba(224,169,78,.18);color:var(--gold-b);font-weight:600}
 /* static dot for pills that must not read as "live" */
 .dot-st{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0}
+/* agenda fallback (WhatsApp and Calendly): hidden while JavaScript runs,
+   since app.js replaces it with the module. Shown without JavaScript,
+   or when app.js never loads and the head script removes .js at 3 s. */
+.js .ag-fb{display:none}
