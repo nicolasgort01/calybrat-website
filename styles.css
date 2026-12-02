@@ -580,6 +580,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=checkbox]:
 /* what we built: no outcome box, so cards end at the tags */
 .built .cs-mods{margin-bottom:0}
 
+/* not just WhatsApp: the dashboards cell takes the whole last row */
+.mods .md-wide{grid-column:1/-1}
+.md-wide .md-d{max-width:72ch}
+.ns-cta{margin-top:36px}
+.ns-cta .sub{margin-top:0}
+.ns-cta .hero-btns{margin-top:20px}
+
 /* comparison of service models (no brands) */
 .cmp .pc-n{margin-bottom:4px;font-size:12.5px}
 .cmp-l dt{margin-top:16px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
