@@ -1187,7 +1187,7 @@ const EN = {
   ag_booked:"Done. Your call is booked. We'll message you on WhatsApp to confirm.",
   ag_nq_t:"Thanks for telling us",
   ag_nq_size:"Given the size of your operation, this is not the best fit for you today. What WhatsApp Business already includes can get a lot in order in one afternoon: turn on the welcome and away messages, load your catalogue with prices and create quick replies for the questions you get most. If your company grows, we're here.",
-  ag_nq_list:"To build the assistant we need your price list, even if it's in Excel. When you have it, write to us and in a 20-minute call we'll show you an example and tell you how it would look with your list.",
+  ag_nq_list:"To build the assistant we need your price list, even if it's in Excel. When you have it, write to us and in a 20-minute call we'll show you an example and tell you how it would look with your list. If what takes up most of your team's time is another process, such as inventory or receivables, message us on WhatsApp below and we'll look at it.",
   ag_alt:"Prefer to write to us?", ag_alt_wa:"WhatsApp",
   ag_fb:"To book the 20-minute call, write to us on WhatsApp or pick a time on Calendly.",
   /* footer */
@@ -1663,7 +1663,7 @@ function agTemplate(p, intro){
     <div class="ag-step" data-ag-step="nq" hidden>
       <h3 class="ag-q" id="${p}-n" tabindex="-1" data-i18n="ag_nq_t">Gracias por contarnos</h3>
       <p class="ag-txt" data-ag-nq="size" data-i18n="ag_nq_size">Por el tamaño de tu operación, hoy no es lo que más te conviene. Con lo que ya trae WhatsApp Business puedes ordenar mucho en una tarde: activa el mensaje de bienvenida y el de ausencia, carga tu catálogo con precios y crea respuestas rápidas para las preguntas que más te hacen. Si tu empresa crece, aquí estamos.</p>
-      <p class="ag-txt" data-ag-nq="list" hidden data-i18n="ag_nq_list">Para construir el asistente necesitamos tu lista de precios, aunque sea en Excel. Cuando la tengas, nos escribes y en una llamada de 20 minutos te mostramos un ejemplo y te decimos cómo quedaría con tu lista.</p>
+      <p class="ag-txt" data-ag-nq="list" hidden data-i18n="ag_nq_list">Para construir el asistente necesitamos tu lista de precios, aunque sea en Excel. Cuando la tengas, nos escribes y en una llamada de 20 minutos te mostramos un ejemplo y te decimos cómo quedaría con tu lista. Si lo que más le quita tiempo a tu equipo es otro proceso, como el inventario o la cartera, escríbenos por WhatsApp aquí abajo y lo revisamos.</p>
     </div>
   </div>
   <p class="ag-alt"><span data-i18n="ag_alt">¿Prefieres escribirnos?</span> <a href="${agWaHref('agenda')}" target="_blank" rel="noopener" data-ubic="agenda" data-i18n="ag_alt_wa">WhatsApp</a></p>`;
