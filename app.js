@@ -1064,6 +1064,13 @@ const EN = {
   iw2_t:"We build it at no cost", iw2_d:"We set it up with your catalogue, your prices and your data. You do not pay to have it built.",
   iw3_t:"You see it working", iw3_d:"You test it with your real information before you decide.",
   iw4_t:"You only pay if it works for you", iw4_d:"The monthly fee starts once you see it working and approve it. The amount depends on scope and is fixed in the quote.",
+  /* home: not just WhatsApp */
+  ns_lbl:"What else we do", ns_h2:"It's not just WhatsApp",
+  ns_sub:"Depending on what your company needs, we also use AI to automate inventory, dispatch, receivables, production tracking and sales reports.",
+  ns_sub2:"If another process is what takes up most of your team's time, we'll look at it on the call.",
+  ns_more:"See what else we automate →",
+  ns1_t:"We connect your systems", ns1_d:"Your accounting software, your databases or your spreadsheets. We check with you what can be connected.",
+  ns2_t:"Real-time dashboards", ns2_d:"We have implemented dashboards for a fiberglass company, a food distributor and a restaurant in the Netherlands.",
   /* how it works */
   f_lbl:"How it works", f_h2:"Four layers between chaos and a decision",
   f_sub:"We do not sell you a licence and leave. We build the whole setup, adapted to how your company actually works — and we run it with you.",
