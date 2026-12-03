@@ -1271,6 +1271,7 @@ const EN = {
   ai_q4:"Why isn't what WhatsApp Business includes enough for me?", ai_a4:"If you get few messages, what WhatsApp Business includes may be enough. If you sell with freight, quotes and payment links, you need the price to come from your rules and the order to reach your team complete.",
   ai_q5:"How far does it go?", ai_a5:"It answers prices, takes orders, quotes, calculates freight and generates the payment link. Anything that needs a person, like a special price or a custom order, goes to your advisor with the full conversation.",
   ai_q10:"Do you only build WhatsApp assistants?", ai_a10:"No. Depending on what your company needs, we also automate inventory, dispatch, receivables, production tracking and sales reports. We connect your systems and databases and build real-time dashboards. If another process is what takes up most of your team's time, we'll look at it on the call.",
+  ai_q11:"Is it a chatbot?", ai_a11:"It's an AI assistant that chats on WhatsApp like a chatbot, but it answers with your price list and your rules, quotes, takes the order and generates the payment link. Anything that needs a person goes to your sales rep.",
   ai_q6:"What information do you need?", ai_a6:"Your price list, even if it's in Excel. If you quote custom work, also the rules you use to calculate the price.",
   ai_q7:"How long does it take?", ai_a7:"We'll tell you on the call, depending on what needs to be connected.",
   ai_q8:"Where is the data stored?", ai_a8:"On Amazon Web Services servers in the United States.",
