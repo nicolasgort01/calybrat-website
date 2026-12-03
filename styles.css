@@ -524,7 +524,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=checkbox]:
 .ag-err .btn{margin-top:12px}
 .ag-err-s{margin-top:12px;font-size:13px;color:var(--t2)}
 .ag-ok{margin-bottom:16px;padding:14px 16px;border-radius:10px;background:rgba(78,201,138,.1);border:1px solid rgba(78,201,138,.3);font-size:14.5px;line-height:1.55;color:var(--ok)}
-.ag-txt{font-size:15px;line-height:1.72;color:var(--t2)}
 .ag-cal{min-height:240px;border-radius:var(--r);overflow:hidden;background:#fff}
 .ag-cal iframe{display:block;width:100%;height:760px;border:0}
 .ag-alt{margin-top:16px;text-align:center;font-size:14px;color:var(--m)}
