@@ -221,6 +221,10 @@ var CB = window.CB = window.CB || {};
              'calendly.event_scheduled': 'schedule_call'};
   var calSeen = {}, calSubs = [];
   CB.calOrigen = '';
+  /* the profile computed from the agenda answers travels with the booking,
+     so a tag can tell which bookings come from which profile. It decides
+     nothing here: everybody gets the calendar.                          */
+  CB.calPerfil = {};
   CB.onCalendly = function(fn){ calSubs.push(fn); };
   addEventListener('message', function(e){
     try {
@@ -228,7 +232,7 @@ var CB = window.CB = window.CB || {};
       var name = CAL[e.data.event];
       if (name && !calSeen[name]) {
         calSeen[name] = 1;
-        CB.push(name === 'schedule_call' ? {event: name, origen: CB.calOrigen} : {event: name});
+        CB.push(name === 'schedule_call' ? {event: name, origen: CB.calOrigen, calificado: CB.calPerfil.calificado || '', prioridad: CB.calPerfil.prioridad || ''} : {event: name});
       }
       calSubs.forEach(function(fn){ try { fn(e.data.event, e.data.payload || {}); } catch(x) {} });
     } catch(x) {}
@@ -1815,7 +1819,7 @@ function agWire(box, origen){
        WhatsApp way out shows above it. */
     box.querySelector('[data-ag-senderr]').hidden = ok;
     show('cal');
-    agCalendly(box, origen, lead.nombre, lead.correo, say);
+    agCalendly(box, origen, lead.nombre, lead.correo, say, d);
     say(ok ? (es() ? 'Datos enviados' : 'Details sent')
            : (es() ? 'No pudimos enviar tus datos' : 'We could not send your details'));
   });
@@ -1824,7 +1828,7 @@ function agWire(box, origen){
 /* Calendly inline, loaded only now, with the same URL its own widget
    builds (embed_domain and embed_type make it report to this page),
    name, email and UTM pre-filled and the cookie banner hidden.      */
-function agCalendly(box, origen, nombre, correo, say){
+function agCalendly(box, origen, nombre, correo, say, perfil){
   const slot = box.querySelector('[data-ag-cal]');
   if (!slot || slot.querySelector('iframe')) return;
   const a = (window.CB && CB.attr) || {};
@@ -1840,6 +1844,7 @@ function agCalendly(box, origen, nombre, correo, say){
   slot.appendChild(fr);
   if (!window.CB) return;
   CB.calOrigen = origen;
+  CB.calPerfil = perfil || {};
   CB.onCalendly((ev, payload) => {
     if (ev === 'calendly.page_height' && payload && payload.height) {
       const px = parseInt(payload.height, 10);
